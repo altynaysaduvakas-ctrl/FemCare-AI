@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FemCare AI</title>
+<style>@font-face{font-family:Manrope;font-weight:400 500;src:local('Segoe UI'),local('SF Pro Text'),local('Helvetica Neue'),local('Roboto'),local('Arial')}@font-face{font-family:Manrope;font-weight:600 800;src:local('Segoe UI Bold'),local('SF Pro Text Bold'),local('Helvetica Neue Bold'),local('Roboto Bold'),local('Arial Bold')}</style>
+<style>
+:root{--bg:#f3efe9;--surf:#fffdf9;--surf2:#ece6dd;--ink:#1d1b24;--mut:#6d6978;--acc:#2f6b5a;--acc2:#d6ebe2;--red:#d93b44;--line:#ddd5c9;--ph:#1d1b24;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0e15;--surf:#1a1923;--surf2:#252433;--ink:#f0eef6;--mut:#9a96aa;--acc:#8fd9bd;--acc2:#1f3a35;--line:#2e2c3d;--ph:#050508}}
+:root[data-theme="dark"]{--bg:#0f0e15;--surf:#1a1923;--surf2:#252433;--ink:#f0eef6;--mut:#9a96aa;--acc:#8fd9bd;--acc2:#1f3a35;--line:#2e2c3d;--ph:#050508}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;gap:64px;padding:24px;background-image:radial-gradient(circle at 15% 20%,var(--acc2),transparent 40%),radial-gradient(circle at 85% 85%,var(--surf2),transparent 45%)}
+.side{max-width:340px}
+.side h1{font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-1.5px}
+.side h1 span{color:var(--acc)}
+.side p{color:var(--mut);margin:18px 0;line-height:1.6;font-size:15px}
+.side ul{list-style:none;padding:0;display:grid;gap:10px;font-size:14px}
+.side li{display:flex;gap:10px;align-items:center}
+.side li i{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.tg{margin-top:26px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:99px;padding:10px 18px;font:600 13px Manrope;cursor:pointer}
+.phone{width:390px;height:810px;background:var(--ph);border-radius:54px;padding:11px;box-shadow:0 40px 80px -20px rgba(20,15,40,.45),0 0 0 2px var(--line);flex:none}
+.scr{position:relative;width:100%;height:100%;background:var(--surf);border-radius:44px;overflow:hidden;display:flex;flex-direction:column}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:104px;height:28px;background:var(--ph);border-radius:20px;z-index:20}
+.status{display:flex;justify-content:space-between;padding:16px 30px 0;font:700 13px Manrope;height:48px}
+.top{display:flex;align-items:center;gap:8px;padding:6px 18px 10px}
+.top h2{font-size:21px;font-weight:800;letter-spacing:-.5px;flex:1;user-select:none}
+.top h2 b{color:var(--acc)}
+.btn112{background:var(--red);color:#fff;border:0;border-radius:14px;height:44px;padding:0 14px;font:800 14px Manrope;cursor:pointer}
+.ico{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:700 16px Manrope;cursor:pointer}
+.view{flex:1;overflow-y:auto;padding:0 18px 12px;display:none;scrollbar-width:none}
+.view.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surf2);color:var(--ink);border-radius:99px;padding:11px 16px;font:600 13px Manrope;cursor:pointer;min-height:44px}
+.chip:active{transform:scale(.96)}
+.msg{max-width:88%;padding:13px 15px;border-radius:20px;font-size:14.5px;line-height:1.5;margin-bottom:10px}
+.me{background:var(--acc);color:var(--surf);margin-left:auto;border-bottom-right-radius:6px}
+:root[data-theme="dark"] .me{color:#0f0e15}
+.ai{background:var(--surf2);border-bottom-left-radius:6px}
+.ai ol{padding-left:18px;display:grid;gap:6px;margin:4px 0}
+.crit{background:var(--red);color:#fff;border-radius:16px;padding:12px 14px;font-weight:800;font-size:14px;margin-bottom:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.act{border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:14px;padding:11px 13px;font:700 13px Manrope;cursor:pointer;min-height:44px}
+.act.r{border-color:var(--red);color:var(--red)}
+.composer{display:flex;gap:8px;padding:8px 14px 10px;border-top:1px solid var(--line)}
+.composer input{flex:1;min-width:0;height:48px;border-radius:16px;border:1px solid var(--line);background:var(--surf2);color:var(--ink);padding:0 14px;font:500 14px Manrope;outline:none}
+.mic{width:48px;height:48px;border:0;border-radius:16px;background:var(--acc);color:var(--surf);font-size:18px;cursor:pointer}
+.tabs{display:flex;border-top:1px solid var(--line);padding:6px 8px 18px;background:var(--surf)}
+.tab{flex:1;border:0;background:none;color:var(--mut);font:700 11px Manrope;display:grid;justify-items:center;gap:3px;padding:6px 0;cursor:pointer;min-height:48px}
+.tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--acc)}
+.sosw{display:grid;place-items:center;height:290px;position:relative}
+.ring{position:absolute;border-radius:50%;border:2px solid var(--red);opacity:0;animation:p 3s infinite}
+@keyframes p{0%{width:150px;height:150px;opacity:.5}100%{width:290px;height:290px;opacity:0}}
+.sosb{width:168px;height:168px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff6a70,var(--red) 60%,#a3232c);color:#fff;font:800 34px Manrope;letter-spacing:1px;box-shadow:0 18px 40px -8px rgba(217,59,68,.55);cursor:pointer;z-index:1}
+.sosb small{display:block;font:600 11px Manrope;opacity:.85;letter-spacing:0;margin-top:2px}
+.card{background:var(--surf2);border-radius:20px;padding:14px 16px;margin-bottom:10px}
+.card h4{font-size:13px;color:var(--mut);font-weight:700;margin-bottom:10px;text-transform:uppercase;letter-spacing:.6px}
+.ct{display:flex;align-items:center;gap:12px;padding:8px 0}
+.av{width:38px;height:38px;border-radius:50%;background:var(--acc2);color:var(--acc);display:grid;place-items:center;font-weight:800}
+.ct div{flex:1;font-size:14px;font-weight:700}
+.ct small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.st{font:700 11px Manrope;padding:5px 10px;border-radius:99px;background:var(--acc2);color:var(--acc)}
+.st.w{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.ov{position:absolute;inset:0;z-index:30;background:var(--surf);display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:30px}
+.ov.on{display:flex}
+.cnt{font:800 130px Manrope;color:var(--red);line-height:1}
+.cancel{width:100%;height:64px;border-radius:20px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:800 20px Manrope;cursor:pointer}
+.mapw{background:var(--surf2);border-radius:24px;padding:10px;position:relative}
+.seg{display:flex;background:var(--surf2);border-radius:14px;padding:4px;margin:2px 0 12px}
+.seg button{flex:1;border:0;background:none;color:var(--mut);font:700 13px Manrope;border-radius:11px;min-height:40px;cursor:pointer}
+.seg button.on{background:var(--surf);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.demo{display:inline-block;font:700 11px Manrope;color:var(--mut);border:1px dashed var(--mut);border-radius:99px;padding:4px 10px;margin:8px 0}
+.leg{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--mut);margin-top:8px}
+.leg i{width:22px;height:10px;border-radius:3px;background:var(--acc)}
+.dist{cursor:pointer;stroke:var(--surf);stroke-width:3;transition:.3s}
+.dist:hover{stroke:var(--ink)}
+.sheet{background:var(--surf2);border-radius:18px;padding:14px;margin-top:10px;font-size:13.5px;line-height:1.5}
+.sheet b{font-size:15px}
+.row{display:flex;gap:6px;margin:6px 0 14px}
+.row button{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:700 15px Manrope;cursor:pointer}
+.row button.on{background:var(--acc);color:var(--surf);border-color:var(--acc)}
+:root[data-theme="dark"] .row button.on{color:#0f0e15}
+input[type=range]{width:100%;accent-color:var(--acc);height:36px}
+.lbl{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-top:6px}
+.ins{background:var(--acc2);border-radius:20px;padding:14px 16px;font-size:13.5px;line-height:1.55}
+.ins b{color:var(--acc)}
+.notes{position:absolute;inset:0;z-index:40;background:#fffbea;color:#333;display:none;flex-direction:column;padding:60px 22px 22px;font-family:Georgia,serif}
+.notes.on{display:flex}
+.notes h3{font-size:26px;margin-bottom:12px}
+.notes p{padding:12px 0;border-bottom:1px solid #e8dfb8;font-size:17px}
+.notes small{margin-top:auto;color:#999;font:12px Manrope}
+.tw::after{content:"▍";animation:b 1s infinite;color:var(--acc)}
+@keyframes b{50%{opacity:0}}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.6;animation:bl 16s ease-in-out infinite alternate}.bg i:nth-child(1){width:420px;height:420px;background:var(--acc2);top:-80px;left:-60px}.bg i:nth-child(2){width:360px;height:360px;background:#7aa7ff55;bottom:-60px;right:8%;animation-delay:-5s}.bg i:nth-child(3){width:300px;height:300px;background:var(--surf2);top:35%;left:40%;animation-delay:-9s}
+@keyframes bl{to{transform:translate(70px,-50px) scale(1.2)}}
+.side h1 span{background:linear-gradient(90deg,var(--acc),#7aa7ff,var(--acc));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.side h1,.side p,.side li,.tg{animation:in .8s both}.side p{animation-delay:.15s}.side li:nth-child(1){animation-delay:.3s}.side li:nth-child(2){animation-delay:.4s}.side li:nth-child(3){animation-delay:.5s}.tg{animation-delay:.6s;transition:.2s}.tg:hover{transform:translateY(-2px);border-color:var(--acc)}
+@media (min-width:861px){.phone{animation:fl 7s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-10px) rotate(.4deg)}}}
+.splash{position:absolute;inset:0;z-index:60;background:linear-gradient(160deg,#17353d,#0f0e15 70%);display:grid;place-items:center;transition:opacity .7s,visibility .7s}.splash.off{opacity:0;visibility:hidden}.splash div{text-align:center;color:#f0eef6}
+.lg{width:92px;height:92px;margin:0 auto 18px;border-radius:30px;background:linear-gradient(135deg,#8fd9bd,#5aa3ff);display:grid;place-items:center;font-size:40px;font-weight:800;color:#0f0e15;animation:lg 1.3s cubic-bezier(.2,.9,.3,1.3) both,glow 2.4s ease-in-out infinite}
+@keyframes lg{from{transform:scale(.2) rotate(-40deg);opacity:0}}@keyframes glow{50%{box-shadow:0 0 50px 8px rgba(143,217,189,.45)}}
+.splash b{display:block;font-size:26px;letter-spacing:-.5px;animation:in .8s .5s both}.splash small{color:#9a96aa;font-size:13px;animation:in .8s .8s both}
+.msg{animation:pop .45s cubic-bezier(.2,.9,.3,1.25) both}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.92)}}
+.view.on>*{animation:in .55s cubic-bezier(.2,.8,.3,1) both}.view.on>*:nth-child(2){animation-delay:.07s}.view.on>*:nth-child(3){animation-delay:.14s}.view.on>*:nth-child(4){animation-delay:.21s}.view.on>*:nth-child(5){animation-delay:.28s}
+.tab{transition:.25s;border-radius:16px}.tab.on{background:var(--acc2)}.tab.on svg{animation:bo .5s cubic-bezier(.2,.9,.3,1.6)}@keyframes bo{from{transform:translateY(6px) scale(.7)}}
+.mic{animation:mp 2.4s infinite}@keyframes mp{0%{box-shadow:0 0 0 0 rgba(143,217,189,.55)}70%,100%{box-shadow:0 0 0 14px transparent}}
+.chip{transition:.2s}.chip:hover{background:var(--acc2);border-color:var(--acc);transform:translateY(-2px)}.act{transition:.2s}.act:hover{background:var(--acc2)}
+.sosb{transition:transform .15s}.sosb:active{transform:scale(.92)}#sent{animation:pop .6s cubic-bezier(.2,.9,.3,1.25)}
+.rw{position:relative;width:230px;height:230px;display:grid;place-items:center}.rw svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.rb{fill:none;stroke:var(--surf2);stroke-width:10}.rf{fill:none;stroke:var(--red);stroke-width:10;stroke-linecap:round;stroke-dasharray:565;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}.cnt{font-size:96px}.cnt.tick{animation:tk .9s}@keyframes tk{from{transform:scale(1.35);opacity:.3}}
+#chart path{stroke-dasharray:420;animation:dr 1.3s ease both}@keyframes dr{from{stroke-dashoffset:420}}
+.dist{transform-box:fill-box;transform-origin:center;animation:pp .6s cubic-bezier(.2,.9,.3,1.3) both}@keyframes pp{from{transform:scale(.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.scr{background:radial-gradient(120% 55% at 0% 0%,var(--acc2),transparent 60%),radial-gradient(90% 45% at 100% 100%,#7aa7ff26,transparent 60%),var(--surf)}
+.scr::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.card,.sheet,.ins,.mapw{background:color-mix(in srgb,var(--surf2) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.tabs{margin:0 14px 14px;padding:6px;border:1px solid var(--line);border-radius:28px;background:color-mix(in srgb,var(--surf) 82%,transparent);backdrop-filter:blur(18px);box-shadow:0 14px 34px -12px rgba(0,0,0,.4);position:relative;z-index:6}
+.top h2{font-size:23px}.ai{background:color-mix(in srgb,var(--surf2) 80%,transparent);border:1px solid var(--line)}.me{background:linear-gradient(135deg,var(--acc),#4f9d86)}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:20px 20px 18px;margin-bottom:12px;color:#fff;background:linear-gradient(135deg,#1c4a3f,#2f6b5a 55%,#4f8fe0)}
+.hero::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 70%);animation:bl 8s ease-in-out infinite alternate}
+.hero small{opacity:.8;font-weight:600}.hero h3{font-size:25px;line-height:1.1;letter-spacing:-.8px;margin:4px 0 10px}.hero p{font-size:13px;opacity:.85;margin-bottom:12px}
+.pill{display:inline-flex;gap:7px;align-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 12px;font:700 12px Manrope}.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#7dffb8;animation:mp 2s infinite}
+.dots{display:inline-flex;gap:4px;padding:5px 0}.dots i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dt{40%{transform:translateY(-5px);opacity:.4}}
+.pr{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:14px;cursor:pointer}.pr input{display:none}.sw{width:48px;height:28px;border-radius:99px;background:var(--surf2);position:relative;transition:.25s;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:.25s}.pr input:checked+.sw{background:var(--acc)}.pr input:checked+.sw::after{left:23px;background:#fff}
+.ct{cursor:pointer;transition:.25s}.ct:hover{opacity:.7}
+@media (max-width:860px){body{padding:0;gap:0}.side{display:none}.phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none}.scr{border-radius:0}.notch{display:none}.status{display:none}.tabs{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<div class="side">
+  <h1>Fem<span>Care</span> AI</h1>
+  <p>Интерактивное демо мобильного приложения. Нажимайте на сценарии в чате, запустите SOS, переключайте время суток на карте и двигайте ползунки самочувствия.</p>
+  <ul>
+    <li><i></i>Три быстрых тапа по заголовку — «Быстрый выход» в заметки</li>
+    <li><i></i>Красный цвет только у SOS и 112</li>
+    <li><i></i>Крупные кнопки от 48 px для ситуаций стресса</li>
+  </ul>
+  <button class="tg" id="theme">Светлая / тёмная тема</button>
+</div>
+
+<div class="phone"><div class="scr">
+  <div class="notch"></div>
+  <div class="splash" id="splash"><div><div class="lg">F</div><b>FemCare AI</b><small>Ты не одна. Мы рядом.</small></div></div>
+  <div class="status"><span>21:47</span><span>5G ▪▪▪</span></div>
+  <div class="top"><h2 id="ttl">Fem<b>Care</b></h2><button class="btn112" onclick="flash('Звонок 112…')">112</button><button class="ico" onclick="$('#prof').classList.add('on')" aria-label="Профиль">☰</button></div>
+
+  <section class="view on" id="v-chat">
+    <div class="hero"><small>Добрый вечер</small><h3>Как вы сегодня, Алия?</h3><p>Рядом 2 центра помощи, маршрут домой освещён.</p><span class="pill">защита активна</span></div>
+    <div class="chips" id="chips"></div>
+    <div id="log"><div class="msg ai">Привет. Я рядом. Выберите ситуацию или напишите, что происходит. Я не заменяю 112, 102 и 103.</div></div>
+  </section>
+
+  <section class="view" id="v-sos">
+    <div class="sosw"><span class="ring"></span><span class="ring" style="animation-delay:1.5s"></span><button class="sosb" id="sosb">SOS<small>удерживайте или нажмите</small></button></div>
+    <div class="card"><h4>Доверенные контакты</h4>
+      <div class="ct"><span class="av">А</span><div>Айгерим<small>мама</small></div><span class="st">подтверждён</span></div>
+      <div class="ct"><span class="av">Д</span><div>Дина<small>подруга</small></div><span class="st">подтверждён</span></div>
+      <div class="ct"><span class="av">К</span><div>Камила<small>сестра</small></div><span class="st w">ждёт ответа</span></div>
+    </div>
+    <div class="card" id="sent" style="display:none"><h4>Отправлено 2 из 3</h4>
+      <svg viewBox="0 0 330 140" width="100%"><rect width="330" height="140" rx="14" fill="var(--surf)"/><path d="M0 100 Q80 60 150 85 T330 40M40 0 L90 140M200 0 L170 140" stroke="var(--line)" stroke-width="8" fill="none"/><path d="M60 118 Q120 80 190 82 T270 46" stroke="var(--acc)" stroke-width="3" stroke-dasharray="6 6" fill="none"/><circle cx="270" cy="46" r="18" fill="var(--red)" opacity=".2"><animate attributeName="r" values="8;22;8" dur="2s" repeatCount="indefinite"/></circle><circle cx="270" cy="46" r="7" fill="var(--red)"/></svg>
+      <p style="font-size:13px;color:var(--mut);margin:8px 0 12px">Вот что видят ваши близкие. Координаты обновляются каждые 10–15 секунд.</p>
+      <button class="act" style="width:100%" id="safe">Я в безопасности</button></div>
+  </section>
+
+  <section class="view" id="v-map">
+    <div class="seg" id="seg"><button data-t="0">День</button><button data-t="1" class="on">Вечер</button><button data-t="2">Ночь</button></div>
+    <div class="mapw"><svg viewBox="0 0 340 300" width="100%" id="map"></svg></div>
+    <span class="demo">демо-данные</span>
+    <div class="leg">меньше <i style="opacity:.25"></i><i style="opacity:.55"></i><i></i> больше</div>
+    <div class="sheet" id="sheet">Нажмите на район, чтобы увидеть справку и ближайшие центры помощи.</div>
+  </section>
+
+  <section class="view" id="v-well">
+    <div class="card"><h4>Как ты сегодня?</h4>
+      <div class="lbl"><span>Сон</span><span id="sv">7 ч</span></div><input type="range" id="sl" min="3" max="10" step="0.5" value="7">
+      <div class="lbl"><span>Стресс</span></div>
+      <div class="row" id="stress"><button>1</button><button>2</button><button class="on">3</button><button>4</button><button>5</button></div>
+    </div>
+    <div class="card"><h4>Стресс за 7 дней</h4><svg viewBox="0 0 300 110" width="100%" id="chart"></svg></div>
+    <div class="ins" id="ins"><b>Что я заметила.</b> Сон держится около 7 часов, стресс средний. Хороший ритм. Попробуйте лечь на полчаса раньше.</div>
+  </section>
+
+  <div class="composer" id="comp"><input id="inp" placeholder="Опишите, что происходит…" aria-label="Сообщение"><button class="mic" id="mic" aria-label="Голос">●</button></div>
+  <nav class="tabs" id="tabs"></nav>
+
+  <div class="ov" id="ov"><div style="font-weight:800;font-size:22px">SOS через</div><div class="rw"><svg viewBox="0 0 200 200"><circle class="rb" r="90" cx="100" cy="100"/><circle class="rf" id="rf" r="90" cx="100" cy="100"/></svg><div class="cnt" id="cnt">5</div></div><div style="color:var(--mut);font-size:14px">Позвоним близким и отправим геопозицию</div><button class="cancel" id="cancel">ОТМЕНА</button></div>
+  <div class="ov" id="prof" style="justify-content:flex-start;align-items:stretch;text-align:left;gap:0;padding:64px 24px 24px"><h2 style="font-size:26px;letter-spacing:-.6px;margin-bottom:14px">Профиль</h2><div class="seg" id="lang"><button class="on">Русский</button><button>Қазақша</button></div><label class="pr"><span>Встряхивание запускает SOS</span><input type="checkbox" checked><i class="sw"></i></label><label class="pr"><span>Быстрый выход тройным тапом</span><input type="checkbox" id="qe" checked><i class="sw"></i></label><label class="pr"><span>Анонимная статистика районов</span><input type="checkbox"><i class="sw"></i></label><label class="pr"><span>Вечернее напоминание, 21:00</span><input type="checkbox" checked><i class="sw"></i></label><button class="act r" id="pdel" style="margin-top:22px">Удалить все мои данные</button><button class="cancel" id="pclose" style="margin-top:auto;height:56px;font-size:16px">Готово</button></div>
+  <div class="notes" id="notes"><h3>Заметки</h3><p>Купить хлеб и молоко</p><p>Сдать реферат до пятницы</p><p>Позвонить в деканат</p><small>Нажмите, чтобы вернуться</small></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const SC={
+ "За мной идут":["Идите к освещённому людному месту: магазин, заправка, остановка.","Позвоните знакомому и не отключайтесь.","Не сворачивайте в безлюдный двор.","Если страшно прямо сейчас, звоните 102."," Вы сейчас на улице или в здании?"],
+ "Мне угрожают":["Звоните 112 прямо сейчас.","Уйдите в место, где есть люди, и не вступайте в спор.","Сохраните переписку и время угроз.","Отправьте SOS близким. Где вы сейчас?"],
+ "Я дома, но мне страшно":["Проверьте замки и закройте шторы.","Позвоните близкому человеку.","Не открывайте незнакомым.","Если слышите шум у двери, звоните 102. Кто-то есть рядом с вами?"],
+ "Меня преследуют онлайн":["Сделайте скриншоты с датой и временем.","Не отвечайте и заблокируйте аккаунт.","Закройте профили и смените пароли.","Обратитесь в 111 или в полицию. Угрожают ли вам лично?"],
+ "В такси или транспорте":["Отправьте близким номер машины и маршрут.","Сядьте за водителем, ближе к двери.","Не называйте свой адрес.","Нужен SOS прямо сейчас?"]
+};
+const chips=$('#chips');Object.keys(SC).forEach(k=>{const b=document.createElement('button');b.className='chip';b.textContent=k;b.onclick=()=>ask(k);chips.append(b)});
+const log=$('#log');let busy=0;
+function ask(q){if(busy)return;busy=1;const m=document.createElement('div');m.className='msg me';m.textContent=q;log.append(m);
+ const crit=/убь|нож|бьёт|угрожа/i.test(q);
+ if(crit){const c=document.createElement('div');c.className='crit';c.textContent='Звоните 112 прямо сейчас';log.append(c)}
+ const steps=SC[q]||pick(q)||["Перейдите в безопасное людное место.","Позвоните близкому человеку.","Если есть угроза жизни, звоните 112.","Опишите, пожалуйста, где вы находитесь?"];
+ const a=document.createElement('div');a.className='msg ai tw';log.append(a);a.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';const ol=document.createElement('ol');
+ let i=0;setTimeout(()=>{a.innerHTML='';(function nxt(){if(i>=steps.length){a.classList.remove('tw');acts();return}
+  const li=document.createElement('li');ol.append(li);a.insertBefore(ol,null);const w=steps[i++].trim().split(' ');let j=0;
+  (function t(){li.textContent+=(j?' ':'')+w[j++];scr();if(j<w.length)setTimeout(t,45);else setTimeout(nxt,180)})()})();},900);
+ scr()}
+function acts(){const d=document.createElement('div');d.className='acts';d.innerHTML='<button class="act r" onclick="flash(\'Звонок 102…\')">Позвонить 102</button><button class="act r" onclick="go(1)">Отправить SOS</button><button class="act" onclick="go(2);if(!help)hb.click()">Центр помощи</button>';log.append(d);busy=0;scr()}
+function scr(){const v=$('#v-chat');v.scrollTop=v.scrollHeight}
+$('#inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim()){ask(e.target.value.trim());e.target.value=''}});
+$('#mic').onclick=()=>{ask('За мной идут')};
+
+const IC=['<path d="M4 5h16v11H9l-5 4z"/>','<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.500-1 8-4 8-9V6z"/>','<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14 M15 6v14"/>','<path d="M12 21s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 11c0 5.500-7 10-7 10z"/>'];
+const NM=['Чат','SOS','Карта','Самочувствие'];const VW=['chat','sos','map','well'];
+const tabs=$('#tabs');NM.forEach((n,i)=>{const b=document.createElement('button');b.className='tab'+(i?'':' on');b.innerHTML='<svg viewBox="0 0 24 24">'+IC[i]+'</svg>'+n;b.onclick=()=>go(i);tabs.append(b)});
+function go(i){document.querySelectorAll('.view').forEach((v,k)=>v.classList.toggle('on',k===i));document.querySelectorAll('.tab').forEach((t,k)=>t.classList.toggle('on',k===i));$('#comp').style.display=i?'none':'flex'}
+
+let cd,n;
+$('#sosb').onclick=()=>{n=5;$('#cnt').textContent=n;const rf=$('#rf');rf.style.transition='none';rf.style.strokeDashoffset=0;void rf.getBoundingClientRect();rf.style.transition='';requestAnimationFrame(()=>rf.style.strokeDashoffset=113);$('#ov').classList.add('on');cd=setInterval(()=>{n--;$('#cnt').textContent=n;$('#rf').style.strokeDashoffset=Math.min(565,565*(6-n)/5);const c=$('#cnt');c.classList.remove('tick');void c.offsetWidth;c.classList.add('tick');if(navigator.vibrate)navigator.vibrate(60);if(n<=0){clearInterval(cd);$('#ov').classList.remove('on');$('#sent').style.display='block';$('#v-sos').scrollTop=999;flash('SOS отправлен')}},1000)};
+$('#cancel').onclick=()=>{clearInterval(cd);$('#ov').classList.remove('on')};
+$('#safe').onclick=()=>{$('#sent').style.display='none';flash('Отбой отправлен, ссылка закрыта')};
+
+const D=[['Алатауский',20,150,100,70,[1,2,2]],['Жетысуский',125,40,95,80,[1,1,2]],['Турксибский',225,30,105,95,[0,1,1]],['Ауэзовский',20,75,100,70,[1,2,3]],['Алмалинский',125,125,95,60,[2,3,3]],['Медеуский',225,130,105,70,[1,1,2]],['Наурызбайский',20,225,100,65,[0,1,1]],['Бостандыкский',125,190,200,95,[1,2,2]]];
+const INF=['В районе спокойно. Ближайший пункт полиции работает круглосуточно.','Средняя частота обращений. Обходите плохо освещённые дворы.','Повышенная частота обращений вечером. Выбирайте освещённые маршруты.'];
+let tm=1;
+function draw(){const s=$('#map');s.innerHTML=D.map((d,i)=>{const v=d[5][tm];return `<rect class="dist" x="${d[1]}" y="${d[2]}" width="${d[3]}" height="${d[4]}" rx="18" fill="var(--acc)" opacity="${[.22,.5,.85,1][v]}" style="animation-delay:${i*70}ms" onclick="info(${i})"/><text x="${d[1]+d[3]/2}" y="${d[2]+d[4]/2+4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" pointer-events="none">${d[0]}</text>`}).join('')}
+function info(i){const d=D[i],v=Math.min(d[5][tm],2);$('#sheet').innerHTML='<b>'+d[0]+' район</b><br>'+INF[v]+'<br><span style="color:var(--mut)">Помощь рядом: отделение полиции, кризисный центр 111.</span>'}
+$('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;tm=+b.dataset.t;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));draw()};draw();
+
+let sd=[3,4,3,5,4,3,3];
+function chart(){const p=sd.map((v,i)=>[20+i*43,95-v*16]);$('#chart').innerHTML='<path d="'+'M'+p.map(a=>a.join(',')).join(' L')+'" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+p.map((a,i)=>`<circle cx="${a[0]}" cy="${a[1]}" r="${i==6?6:4}" fill="${i==6?'var(--acc)':'var(--surf2)'}" stroke="var(--acc)" stroke-width="2"/><text x="${a[0]}" y="108" text-anchor="middle" font-size="10" fill="var(--mut)">${'пнвтсрчтптсбвс'.match(/../g)[i]}</text>`).join('')}
+function ins(){const s=+$('#sl').value,t=sd[6];$('#ins').innerHTML='<b>Что я заметила.</b> '+(s<5.5||t>=4?'Сон короткий или стресс высокий. Попробуйте лечь раньше и сделать паузу. Если так держится больше недели, стоит записаться к врачу, я подготовлю сводку.':'Сон около '+s+' ч, стресс средний. Хороший ритм. Попробуйте лечь на полчаса раньше.')}
+$('#sl').oninput=e=>{$('#sv').textContent=e.target.value+' ч';ins()};
+$('#stress').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#stress').children].forEach(x=>x.classList.toggle('on',x===b));sd[6]=+b.textContent;chart();ins()};chart();
+
+let taps=0,tt;$('#ttl').onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,750);if(taps>=3&&($('#qe').checked||localStorage.getItem('fc_qe')==='1')){taps=0;$('#notes').classList.add('on')}};
+$('#qe').onchange=()=>localStorage.setItem('fc_qe',$('#qe').checked?'1':'0');
+if(localStorage.getItem('fc_qe')==='1'){$('#qe').checked=true}
+$('#notes').onclick=()=>$('#notes').classList.remove('on');
+function pick(q){const m=[[/идут|следят|мужчин/i,'За мной идут'],[/угрож|убь|нож|бь/i,'Мне угрожают'],[/дом|страшно|шум/i,'Я дома, но мне страшно'],[/онлайн|пишет|аккаунт|сообщени/i,'Меня преследуют онлайн'],[/такси|автобус|метро/i,'В такси или транспорте']];const r=m.find(x=>x[0].test(q));return r&&SC[r[1]]}
+let help=0;const hb=document.createElement('button');hb.className='act';hb.style.cssText='width:100%;margin:0 0 10px';hb.textContent='Показать «Помощь рядом»';hb.onclick=()=>{help=!help;hb.textContent=help?'Скрыть «Помощь рядом»':'Показать «Помощь рядом»';draw()};$('#seg').after(hb);
+const _draw=draw;draw=function(){_draw();if(!help)return;const P=[[70,120],[170,95],[270,170],[170,235],[60,255]];$('#map').insertAdjacentHTML('beforeend',P.map((p,i)=>`<g style="animation:pp .5s ${i*80}ms both;transform-box:fill-box;transform-origin:center"><circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#2b6fd6"/><text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">+</text></g>`).join(''))};
+const ab=document.createElement('button');ab.className='act';ab.style.cssText='width:100%;margin-top:8px';ab.textContent='+ Добавить контакт';let nc=0;ab.onclick=()=>{const N=['Лаура','Назым','Асем'];if(document.querySelectorAll('#v-sos .ct').length>=3){flash('Максимум 3 контакта. Нажмите на контакт, чтобы удалить');return}const d=document.createElement('div');d.className='ct';d.style.animation='pop .5s both';const nm=N[nc++%3];d.innerHTML='<span class="av">'+nm[0]+'</span><div>'+nm+'<small>приглашение отправлено</small></div><span class="st w">ждёт ответа</span>';ab.before(d);flash('Приглашение отправлено по SMS')};$('#v-sos .card').append(ab);
+$('#v-sos .card').addEventListener('click',e=>{const c=e.target.closest('.ct');if(c){c.remove();flash('Контакт удалён')}});
+let streak=6;const wc=document.createElement('div');wc.className='card';wc.innerHTML='<h4>Настроение и питание</h4><div class="row" id="mood"><button>☹</button><button>😐</button><button class="on">🙂</button><button>😊</button></div><div class="row" id="meal"><button>Завтрак</button><button>Обед</button><button>Ужин</button></div><button class="act" style="width:100%" id="save">Сохранить день</button>';$('#ins').before(wc);
+$('#mood').onclick=e=>{const b=e.target.closest('button');if(b)[...$('#mood').children].forEach(x=>x.classList.toggle('on',x===b))};$('#meal').onclick=e=>{const b=e.target.closest('button');if(b)b.classList.toggle('on')};$('#save').onclick=()=>flash('День сохранён · серия '+(++streak)+' дн.');
+$('#lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#lang').children].forEach(x=>x.classList.toggle('on',x===b));const kk=b.textContent[0]==='Қ';const N=kk?['Чат','SOS','Карта','Денсаулық']:NM;document.querySelectorAll('.tab').forEach((t,i)=>t.lastChild.textContent=N[i]);$('.hero h3').textContent=kk?'Қалайсыз, Алия?':'Как вы сегодня, Алия?';$('.hero small').textContent=kk?'Қайырлы кеш':'Добрый вечер'};
+$('#pclose').onclick=()=>$('#prof').classList.remove('on');
+$('#pdel').onclick=()=>{log.innerHTML='<div class="msg ai">Все данные удалены с телефона и сервера. Я рядом, если понадоблюсь.</div>';$('#prof').classList.remove('on');flash('Данные удалены')};
+document.head.insertAdjacentHTML('beforeend','<style>.chip.on{background:var(--acc2);border-color:var(--acc);color:var(--acc)}.zb{position:absolute;right:16px;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:800 18px Manrope;cursor:pointer;z-index:3;box-shadow:0 4px 12px -4px rgba(0,0,0,.3)}#map{touch-action:none;border-radius:16px;cursor:grab;display:block}</style>');
+const P=(o,a)=>[(o-76.78)*1500,(43.37-a)*2050];
+const pl=a=>a.map(p=>P(p[0],p[1]).map(v=>v.toFixed(1)).join(',')).join(' ');
+const DP=[[[76.80,43.34],[76.88,43.34],[76.88,43.28],[76.82,43.26],[76.79,43.29]],[[76.88,43.34],[76.95,43.34],[76.95,43.28],[76.90,43.265],[76.88,43.28]],[[76.95,43.36],[77.04,43.36],[77.03,43.28],[76.95,43.28]],[[76.82,43.26],[76.88,43.28],[76.90,43.265],[76.90,43.21],[76.83,43.22]],[[76.90,43.265],[76.95,43.28],[76.95,43.235],[76.90,43.24]],[[76.95,43.28],[77.03,43.28],[77.08,43.17],[76.98,43.20],[76.95,43.235]],[[76.78,43.22],[76.83,43.22],[76.90,43.21],[76.88,43.18],[76.80,43.15],[76.78,43.19]],[[76.90,43.24],[76.95,43.235],[76.98,43.20],[76.95,43.16],[76.88,43.18],[76.90,43.21]]];
+const ST=[['пр. Аль-Фараби',[[76.86,43.205],[76.93,43.21],[77.00,43.225]]],['ул. Абая',[[76.84,43.24],[76.91,43.245],[76.98,43.255]]],['ул. Райымбека',[[76.85,43.275],[76.92,43.268],[77.00,43.283]]],['пр. Достык',[[76.955,43.31],[76.955,43.25],[76.965,43.17]]],['ул. Саина',[[76.87,43.28],[76.875,43.22],[76.875,43.18]]]];
+const RV=[[[77.00,43.14],[76.99,43.20],[76.97,43.25],[76.96,43.28],[76.94,43.33]],[[76.95,43.15],[76.94,43.20],[76.92,43.26]]];
+const MK=[['pol',76.945,43.2375,'ДВД г. Алматы'],['pol',76.93,43.255,'Алмалинское управление полиции'],['pol',76.93,43.215,'Бостандыкское управление полиции'],['pol',76.86,43.235,'Ауэзовское управление полиции'],['pol',76.975,43.245,'Медеуское управление полиции'],['pol',76.92,43.29,'Жетысуское управление полиции'],['pol',76.99,43.32,'Турксибское управление полиции'],['pol',76.84,43.31,'Алатауское управление полиции'],['pol',76.82,43.19,'Наурызбайское управление полиции'],['cri',76.94,43.25,'Кризисный центр (пример)'],['cri',76.90,43.22,'Центр помощи женщинам (пример)'],['cri',76.97,43.265,'Центр психологической помощи (пример)'],['hos',76.92,43.265,'Скорая помощь (пример)'],['hos',76.95,43.21,'Городская больница (пример)'],['hos',76.86,43.25,'Больница (пример)'],['uni',76.925,43.2235,'КазНУ им. аль-Фараби'],['uni',76.9486,43.2552,'КБТУ'],['uni',76.945,43.242,'Университет (пример)']];
+const TY={pol:['П','#2b6fd6','Отделение полиции','102','Полиция'],cri:['К','#8a5cf5','Кризисная помощь','111','Кризис'],hos:['С','#14a38b','Скорая помощь','103','Скорая'],uni:['В','#7a7688','Вуз, общежития рядом','—','Вузы']};
+const LM=[['Кок-Тобе',76.975,43.2325],['пл. Республики',76.9455,43.2385],['Медеу',77.059,43.157],['Алматы-2',76.952,43.2778]];
+const U=[76.935,43.245];let L={pol:1,cri:1,hos:0,uni:1,risk:1},vb={x:0,y:0,w:460,h:470},anim=1,sel=-1;
+const km=(a,b)=>{const r=Math.PI/180,x=(b[0]-a[0])*r*Math.cos(43.24*r),y=(b[1]-a[1])*r;return Math.hypot(x,y)*6371};
+function mdraw(){const k=vb.w/460,t=tm;let h='<defs><linearGradient id=\'mt\' x1=\'0\' y1=\'0\' x2=\'0\' y2=\'1\'><stop offset=\'0\' stop-color=\'#888\' stop-opacity=\'0\'/><stop offset=\'1\' stop-color=\'#888\' stop-opacity=\'.35\'/></linearGradient></defs><rect x=\'-300\' y=\'-300\' width=\'1100\' height=\'1100\' fill=\'var(--surf)\'/><path d=\'M-300 400 L60 395 L120 420 L200 395 L300 425 L400 385 L520 405 L800 800 L-300 800Z\' fill=\'url(#mt)\'/><text x=\'210\' y=\'462\' font-size=\''+9*k+'\' fill=\'var(--mut)\' text-anchor=\'middle\' letter-spacing=\'3\'>ЗАИЛИЙСКИЙ АЛАТАУ</text>';
+h+=DP.map((d,i)=>{const v=D[i][5][t];return `<polygon class='dist' points='${pl(d)}' fill='var(--acc)' opacity='${[.2,.42,.68,.9][v]}' style='${anim?'animation-delay:'+i*70+'ms':'animation:none'}' stroke-width='${2*k}' onclick='info(${i})'/>`}).join('');
+h+=RV.map(r=>`<path d='M${pl(r).replace(/ /g,' L')}' fill='none' stroke='#5aa3ff' stroke-width='${2.5*k}' opacity='.75' stroke-linecap='round'/>`).join('');
+h+=ST.map(s=>{const e=P(...s[1][s[1].length-1]);return `<path d='M${pl(s[1]).replace(/ /g,' L')}' fill='none' stroke='var(--ink)' stroke-width='${3*k}' opacity='.28' stroke-linecap='round'/><text x='${e[0]-2}' y='${e[1]-5}' font-size='${7.5*k}' fill='var(--ink)' opacity='.7' text-anchor='end'>${s[0]}</text>`}).join('');
+h+=DP.map((d,i)=>{const c=d.reduce((a,p)=>[a[0]+p[0]/d.length,a[1]+p[1]/d.length],[0,0]),q=P(c[0],c[1]);return `<text x='${q[0]}' y='${q[1]}' font-size='${10*k}' font-weight='800' fill='var(--ink)' opacity='.85' text-anchor='middle' pointer-events='none'>${D[i][0].replace('ский','.')}</text>`}).join('');
+if(L.risk)h+=DP.map((d,i)=>{const v=D[i][5][t];if(v<1)return'';const c=d.reduce((a,p)=>[a[0]+p[0]/d.length,a[1]+p[1]/d.length],[0,0]);return [[-.012,.008],[.011,-.007],[.002,.013]].slice(0,v).map(o=>{const q=P(c[0]+o[0],c[1]+o[1]);return `<circle cx='${q[0]}' cy='${q[1]}' r='${(5+v*3)*k}' fill='#f5a524' opacity='.55' pointer-events='none'><animate attributeName='opacity' values='.25;.65;.25' dur='${2+v}s' repeatCount='indefinite'/></circle>`}).join('')}).join('');
+h+=LM.map(m=>{const q=P(m[1],m[2]);return `<circle cx='${q[0]}' cy='${q[1]}' r='${2.5*k}' fill='var(--ink)' opacity='.6'/><text x='${q[0]+4*k}' y='${q[1]+3*k}' font-size='${7.5*k}' fill='var(--ink)' opacity='.75'>${m[0]}</text>`}).join('');
+const vis=MK.map((m,i)=>[m,i]).filter(x=>L[x[0][0]]),nr=vis.filter(x=>x[0][0]=='pol'||x[0][0]=='cri').sort((a,b)=>km(U,[a[0][1],a[0][2]])-km(U,[b[0][1],b[0][2]]))[0],u=P(...U);
+if(nr){const q=P(nr[0][1],nr[0][2]);h+=`<path d='M${u[0]} ${u[1]} L${q[0]} ${q[1]}' stroke='var(--acc)' stroke-width='${2.5*k}' stroke-dasharray='${6*k} ${5*k}' fill='none'><animate attributeName='stroke-dashoffset' values='${22*k};0' dur='1.2s' repeatCount='indefinite'/></path>`}
+h+=vis.map(x=>{const m=x[0],q=P(m[1],m[2]),T=TY[m[0]],r=(x[1]==sel?11:8.5)*k;return `<g onclick='msel(${x[1]})' style='cursor:pointer'><circle cx='${q[0]}' cy='${q[1]}' r='${r}' fill='${T[1]}' stroke='#fff' stroke-width='${2*k}'/><text x='${q[0]}' y='${q[1]+3.4*k}' font-size='${9*k}' font-weight='800' fill='#fff' text-anchor='middle' pointer-events='none'>${T[0]}</text></g>`}).join('');
+h+=`<circle cx='${u[0]}' cy='${u[1]}' r='${16*k}' fill='#2b6fd6' opacity='.2'><animate attributeName='r' values='${7*k};${22*k};${7*k}' dur='2s' repeatCount='indefinite'/></circle><circle cx='${u[0]}' cy='${u[1]}' r='${6.5*k}' fill='#2b6fd6' stroke='#fff' stroke-width='${2.5*k}'/>`;
+$('#map').innerHTML=h}
+function msel(i){sel=i;const m=MK[i],T=TY[m[0]],d=km(U,[m[1],m[2]]);anim=0;mdraw();anim=1;$('#sheet').innerHTML='<b>'+m[3]+'</b><br>'+T[2]+' · '+d.toFixed(1)+' км от вас, около '+Math.max(1,Math.round(d/5*60))+' мин пешком<br><span style=\'color:var(--mut)\'>Телефон: '+T[3]+'. Метка ориентировочная, адрес уточните на gov.kz.</span>'}
+draw=function(){mdraw()};
+function svb(){$('#map').setAttribute('viewBox',vb.x+' '+vb.y+' '+vb.w+' '+vb.h)}
+function zoom(f,cx,cy){const nw=Math.min(460,Math.max(90,vb.w*f)),r=nw/vb.w;cx=cx??vb.x+vb.w/2;cy=cy??vb.y+vb.h/2;vb.x=cx-(cx-vb.x)*r;vb.y=cy-(cy-vb.y)*r;vb.w=nw;vb.h=nw*470/460;vb.x=Math.max(-20,Math.min(480-vb.w,vb.x));vb.y=Math.max(-20,Math.min(490-vb.h,vb.y));svb();anim=0;mdraw();anim=1}
+const mp=$('#map').parentElement;mp.style.padding='6px';$('#map').setAttribute('viewBox','0 0 460 470');
+[['+',()=>zoom(.6),16],['−',()=>zoom(1.6),60],['⌖',()=>{const q=P(...U);vb.w=170;vb.h=170*470/460;vb.x=q[0]-85;vb.y=q[1]-87;svb();anim=0;mdraw();anim=1},104]].forEach(a=>{const b=document.createElement('button');b.className='zb';b.textContent=a[0];b.style.top=a[2]+'px';b.setAttribute('aria-label','Карта');b.onclick=a[1];mp.append(b)});
+const ptr=new Map();let pd=0;const sv=$('#map');
+sv.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);pd=0});
+sv.addEventListener('pointerup',e=>ptr.delete(e.pointerId));sv.addEventListener('pointerleave',e=>ptr.delete(e.pointerId));
+sv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const rc=sv.getBoundingClientRect(),o=ptr.get(e.pointerId);if(ptr.size==1){vb.x-=(e.clientX-o[0])*vb.w/rc.width;vb.y-=(e.clientY-o[1])*vb.h/rc.height;vb.x=Math.max(-20,Math.min(480-vb.w,vb.x));vb.y=Math.max(-20,Math.min(490-vb.h,vb.y));svb()}else if(ptr.size==2){const ks=[...ptr.keys()],a=ptr.get(ks[0]),b=ptr.get(ks[1]),d0=Math.hypot(a[0]-b[0],a[1]-b[1]);ptr.set(e.pointerId,[e.clientX,e.clientY]);const a2=ptr.get(ks[0]),b2=ptr.get(ks[1]),d1=Math.hypot(a2[0]-b2[0],a2[1]-b2[1]);if(d0&&Math.abs(d1-d0)>2)zoom(d0/d1);return}ptr.set(e.pointerId,[e.clientX,e.clientY])});
+sv.addEventListener('wheel',e=>{e.preventDefault();const rc=sv.getBoundingClientRect();zoom(e.deltaY>0?1.15:.87,vb.x+(e.clientX-rc.left)/rc.width*vb.w,vb.y+(e.clientY-rc.top)/rc.height*vb.h)},{passive:false});
+hb.style.display='none';hb.onclick=()=>{L.pol=L.cri=1;sync();$('#map').parentElement.querySelector('.zb:last-child').click()};
+const ly=document.createElement('div');ly.className='chips';ly.id='lay';const lb=[['pol','Полиция'],['cri','Кризис'],['hos','Скорая'],['uni','Вузы'],['risk','Риски']];lb.forEach(a=>{const b=document.createElement('button');b.className='chip';b.dataset.k=a[0];b.textContent=a[1];b.onclick=()=>{L[a[0]]=!L[a[0]];sync();anim=0;mdraw();anim=1};ly.append(b)});$('#seg').after(ly);
+function sync(){ly.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',!!L[b.dataset.k]))}sync();
+$('#sheet').innerHTML='Нажмите на район или метку. Синяя точка — вы, пунктир ведёт к ближайшей помощи. Карта схематична, метки ориентировочные.';
+mdraw();
+setTimeout(()=>$('#splash').classList.add('off'),2000);
+function flash(t){let f=$('#fl');if(!f){f=document.createElement('div');f.id='fl';f.style.cssText='position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--surf);padding:12px 18px;border-radius:99px;font:700 13px Manrope;z-index:50;transition:.3s;opacity:0;white-space:nowrap';document.querySelector('.scr').append(f)}f.textContent=t;f.style.opacity=1;clearTimeout(f.t);f.t=setTimeout(()=>f.style.opacity=0,1800)}
+$('#theme').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0f0e15';r.dataset.theme=d?'light':'dark'};
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root,:root[data-theme],:root:not([data-theme="light"]){--bg:#140926;--surf:#1d0f33;--surf2:#2b1850;--ink:#f7effc;--mut:#bba6d8;--acc:#ff6fb1;--acc2:#4a2278;--line:#40256a;--ph:#0a0414;--red:#e11d48}
+body{background-image:radial-gradient(circle at 15% 20%,#4a227888,transparent 40%),radial-gradient(circle at 85% 85%,#ff6fb122,transparent 45%)}
+.bg i:nth-child(2){background:#ff6fb155}
+.side h1 span{background-image:linear-gradient(90deg,var(--acc),#b57bff,var(--acc));background-size:200% 100%;-webkit-background-clip:text;background-clip:text}
+.me,:root[data-theme="dark"] .me{background:linear-gradient(135deg,#ff6fb1,#9b4dff);color:#fff}
+.mic{color:#fff;background:linear-gradient(135deg,#ff6fb1,#9b4dff)}
+@keyframes mp{0%{box-shadow:0 0 0 0 rgba(255,111,177,.55)}70%,100%{box-shadow:0 0 0 14px transparent}}
+.hero{background:linear-gradient(135deg,#3b1670,#7a2fa8 55%,#ff6fb1)}
+.pill::before{background:#ffd1e8}
+.splash{background:linear-gradient(160deg,#2b1250,#0a0414 70%)}
+.lg{background:linear-gradient(135deg,#ff9bd0,#9b4dff);color:#fff}
+@keyframes glow{50%{box-shadow:0 0 50px 8px rgba(255,111,177,.45)}}
+.scr{background:radial-gradient(120% 55% at 0% 0%,#4a227899,transparent 60%),radial-gradient(90% 45% at 100% 100%,#ff6fb122,transparent 60%),var(--surf)}
+.row button.on,.pr input:checked+.sw{color:#fff}
+#theme,.mapw,#lay,.demo{display:none!important}
+.act{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.act.on{background:var(--acc2)}
+#lmap{height:330px;border-radius:20px;margin:4px 0 8px;background:var(--surf2);z-index:0}
+#lmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(1.05) saturate(.7)}
+.leaflet-container{font-family:inherit}.leaflet-control-attribution{background:#1d0f33cc!important;color:var(--mut)!important}.leaflet-control-attribution a{color:var(--acc)!important}
+.mk{width:26px;height:26px;border-radius:50%;border:2px solid #fff;color:#fff;font:800 12px Manrope;display:grid;place-items:center}
+.inp2{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surf2);color:var(--ink);padding:0 14px;font:500 14px Manrope;outline:none;margin-bottom:8px}
+.g2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.g2 .act{flex:1}
+.ct .x{border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;padding:6px}
+#warn{position:absolute;left:12px;right:12px;top:58px;z-index:35;display:none;background:linear-gradient(135deg,#be123c,#9b1d6a);color:#fff;border-radius:18px;padding:14px;font-size:13.5px;line-height:1.5;box-shadow:0 14px 30px -8px rgba(0,0,0,.6)}
+#warn button,#warn a{margin:8px 6px 0 0;border:1px solid #fff8;background:#fff2;color:#fff;border-radius:12px;padding:9px 12px;font:700 12.5px Manrope;text-decoration:none;cursor:pointer}
+.ai p{margin:0 0 6px}.steps{margin-top:8px;padding-left:18px;display:grid;gap:4px;font-size:13px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>window.LF=window.L</script>
+<script>
+/* ============ НАСТРОЙКИ ============ */
+const CONFIG={
+ GEMINI_KEY:'',            // ключ Gemini API (aistudio.google.com) — включает живого ИИ-бота
+ GEMINI_MODEL:'gemini-2.5-flash',
+ WEBHOOK_URL:'',           // вебхук Make: получает SOS и входы в опасные зоны и рассылает SMS/Telegram близким
+ SOS_NUMBER:'112',
+ CRIME_LAYER_URL:'',       // адрес слоя FeatureServer/0 с официальной карты преступности (см. инструкцию)
+ CRIME_WHERE:'1=1'         // фильтр, например по году
+};
+const RC=['#7ee0a8','#ffd166','#ff8fab','#ff2d6f'];
+/* демо-очаги: [lng,lat], радиус м, уровень риска [день,вечер,ночь]. ЗАМЕНИТЕ реальными данными */
+const HS=[
+ {n:'Зона повышенного риска · демо 1',g:[76.940,43.272],r:380,l:[0,2,3]},
+ {n:'Зона повышенного риска · демо 2',g:[76.892,43.236],r:420,l:[1,2,3]},
+ {n:'Зона повышенного риска · демо 3',g:[76.972,43.214],r:350,l:[0,1,2]},
+ {n:'Зона повышенного риска · демо 4',g:[76.852,43.292],r:450,l:[0,2,2]},
+ {n:'Зона повышенного риска · демо 5',g:[76.918,43.203],r:300,l:[0,1,3]}];
+const CR=[['ТРЦ Dostyk Plaza',43.2336,76.9566],['ТРЦ Esentai Mall',43.2182,76.9285],['Арбат (Жибек Жолы)',43.2587,76.9446],['Парк Первого Президента',43.2175,76.9395],['пл. Республики',43.2385,76.9455]];
+const SAFE=[...MK.filter(m=>m[0]=='pol').map(m=>[m[3],m[2],m[1]]),...CR];
+const tmNow=()=>{const h=new Date().getHours();return h>=7&&h<18?0:h<22?1:2};
+const me2=n=>Math.round(n);
+
+/* ============ ЛОКАЛЬНЫЕ КОНТАКТЫ ============ */
+const cts=()=>{try{return JSON.parse(localStorage.getItem('fc_c'))||[{n:'Айгерим',r:'мама',p:''},{n:'Дина',r:'подруга',p:''},{n:'Камила',r:'сестра',p:''}]}catch(e){return[{n:'Айгерим',r:'мама',p:''}]}};
+const scs=a=>{try{localStorage.setItem('fc_c',JSON.stringify(a))}catch(e){}};
+let editIdx=null,addingNew=false;
+const old=$('#v-sos .card'),cc=old.cloneNode(false);old.replaceWith(cc);
+function escA(s){return String(s||'').replace(/[&"<>]/g,m=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[m]))}
+function renderEditor(c){
+ return `<div id="cedit" style="margin-top:10px;padding:12px;border-radius:14px;background:var(--surf2);border:1px solid var(--line);display:grid;gap:8px">
+  <div style="font-size:12px;font-weight:700;color:var(--mut)">${addingNew?'Новый контакт (до 5)':'Редактировать контакт'}</div>
+  <input class="inp2" id="cn_inp" placeholder="Имя (например, Мама)" value="${escA(c.n)}" style="margin:0">
+  <div class="g2" style="margin:0">
+   <input class="inp2" id="cr_inp" placeholder="Кто (мама, подруга...)" value="${escA(c.r)}" style="margin:0">
+   <input class="inp2" id="cp_inp" type="tel" placeholder="+7 700 000 00 00" value="${escA(c.p)}" style="margin:0">
+  </div>
+  <div class="g2" style="margin:0">
+   <button class="act" id="csave" style="background:var(--acc);color:#140926;font-weight:700">Сохранить</button>
+   <button class="act" id="ccancel">Отмена</button>
+  </div>
+ </div>`;
+}
+function rc(){const a=cts();
+ let edHtml='';
+ if(addingNew)edHtml=renderEditor({n:'',r:'близкий',p:''});
+ else if(editIdx!==null&&a[editIdx])edHtml=renderEditor(a[editIdx]);
+ cc.innerHTML='<h4>Доверенные контакты</h4>'+a.map((c,i)=>`<div class="ct" data-i="${i}"><span class="av">${escA((c.n||'?')[0])}</span><div>${escA(c.n)}<small>${escA(c.r)} · ${escA(c.p||'нажмите, чтобы указать номер')}</small></div><span class="st ${c.p?'':'w'}">${c.p?'номер есть':'нет номера'}</span><button class="x" data-x="${i}" aria-label="Удалить">✕</button></div>`).join('')+edHtml+'<button class="act" style="width:100%;margin-top:8px" id="addc">+ Добавить контакт</button>';
+ if(addingNew||editIdx!==null){setTimeout(()=>{const f=$('#cn_inp');if(f)f.focus()},20)}
+}
+cc.onclick=e=>{
+ const a=cts(),x=e.target.closest('[data-x]');
+ if(x){a.splice(+x.dataset.x,1);if(editIdx===+x.dataset.x)editIdx=null;scs(a);rc();return}
+ if(e.target.id=='csave'){
+  const n=($('#cn_inp').value||'').trim(),r=($('#cr_inp').value||'близкий').trim(),p=($('#cp_inp').value||'').trim();
+  if(!n){flash('Введите имя контакта');return}
+  if(addingNew){if(a.length>=5){flash('Максимум 5 контактов');return}a.push({n,r:r||'близкий',p})}
+  else if(editIdx!==null&&a[editIdx]){a[editIdx]={...a[editIdx],n,r:r||'близкий',p}}
+  addingNew=false;editIdx=null;scs(a);rc();return;
+ }
+ if(e.target.id=='ccancel'){addingNew=false;editIdx=null;rc();return}
+ if(e.target.id=='addc'){if(a.length>=5){flash('Максимум 5 контактов');return}addingNew=true;editIdx=null;rc();return}
+ const c=e.target.closest('.ct');
+ if(c){addingNew=false;editIdx=+c.dataset.i;rc()}
+};
+rc();
+const phones=()=>cts().map(c=>c.p.replace(/[^\d+]/g,'')).filter(Boolean).join(',');
+const gm=()=>'https://maps.google.com/?q='+U[1].toFixed(5)+','+U[0].toFixed(5);
+const smsHref=m=>'sms:'+phones()+'?&body='+encodeURIComponent(m);
+
+/* ============ ОПОВЕЩЕНИЕ БЛИЗКИХ ============ */
+function notify(ev,z){const b={event:ev,zone:z||'',lat:U[1],lng:U[0],map:gm(),phones:phones(),time:new Date().toISOString()};
+ if(!CONFIG.WEBHOOK_URL)return false;fetch(CONFIG.WEBHOOK_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(b)}).catch(()=>{});return true}
+
+/* ============ SOS: звонок + SMS ============ */
+$('.btn112').onclick=()=>{location.href='tel:112'};
+function fireSOS(){notify('sos');const m='SOS! Мне нужна помощь. Моя геопозиция: '+gm();
+ const s=$('#sent');s.querySelector('h4').textContent='SOS активирован';
+ let a=$('#sa');if(!a){a=document.createElement('div');a.id='sa';a.className='g2';s.querySelector('h4').after(a)}
+ a.innerHTML='<a class="act r" href="tel:'+CONFIG.SOS_NUMBER+'">Позвонить '+CONFIG.SOS_NUMBER+'</a><a class="act" href="'+smsHref(m)+'">SMS близким</a>';
+ s.style.display='block';$('#v-sos').scrollTop=999;
+ try{location.href='tel:'+CONFIG.SOS_NUMBER}catch(e){}}
+$('#sosb').onclick=()=>{n=5;$('#cnt').textContent=n;const rf=$('#rf');rf.style.transition='none';rf.style.strokeDashoffset=0;void rf.getBoundingClientRect();rf.style.transition='';requestAnimationFrame(()=>rf.style.strokeDashoffset=113);$('#ov').classList.add('on');
+ cd=setInterval(()=>{n--;$('#cnt').textContent=n;rf.style.strokeDashoffset=Math.min(565,565*(6-n)/5);const c=$('#cnt');c.classList.remove('tick');void c.offsetWidth;c.classList.add('tick');if(navigator.vibrate)navigator.vibrate(60);
+  if(n<=0){clearInterval(cd);$('#ov').classList.remove('on');fireSOS()}},1000)};
+
+/* ============ КАРТА ============ */
+const mpw=$('#v-map'),box=document.createElement('div');
+box.innerHTML='<div class="card" style="margin-bottom:8px"><h4>Куда идёте?</h4><input class="inp2" id="dest" placeholder="Адрес или место в Алматы"><div class="g2"><button class="act" id="rsafe">Безопасный маршрут</button><button class="act" id="rnear">Ближайшее безопасное место</button></div><div class="g2"><button class="act" id="trk">Включить отслеживание</button><button class="act" id="sim">Демо: вход в опасную зону</button></div></div><div id="lmap"></div><div class="chips" id="lay2"></div>';
+$('#seg').before(box);
+const map=LF.map('lmap').setView([43.2385,76.9455],13);
+LF.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+const riskG=LF.layerGroup().addTo(map),helpG=LF.layerGroup().addTo(map),routeG=LF.layerGroup().addTo(map);
+const me=LF.circleMarker([U[1],U[0]],{radius:8,color:'#fff',weight:3,fillColor:'#ff6fb1',fillOpacity:1}).addTo(map);
+const LS={risk:1,help:1,crowd:1};
+const mk=(la,ln,c,t,fn)=>LF.marker([la,ln],{icon:LF.divIcon({className:'',html:'<div class="mk" style="background:'+c+'">'+t+'</div>',iconSize:[26,26]})}).on('click',fn);
+function setT(m,la,ln){window.__t={la,ln,m};$('#sheet').innerHTML='<b>'+m+'</b><br><span style="color:var(--mut)">Метка ориентировочная.</span><div class="g2" style="margin-top:8px"><button class="act" onclick="routeTo(__t.la,__t.ln,__t.m)">Как дойти</button></div>'}
+function refresh(){riskG.clearLayers();helpG.clearLayers();
+ if(LS.risk){DP.forEach((d,i)=>{const v=D[i][5][tm];LF.polygon(d.map(p=>[p[1],p[0]]),{color:RC[v],weight:1,fillColor:RC[v],fillOpacity:.2}).on('click',()=>info(i)).addTo(riskG)});
+  HS.forEach(h=>{const v=h.l[tm];if(v)LF.circle([h.g[1],h.g[0]],{radius:h.r,color:RC[v],weight:2,fillColor:RC[v],fillOpacity:.38}).bindTooltip(h.n).addTo(riskG)})}
+ if(LS.help)MK.forEach(m=>{if(m[0]=='uni')return;const T=TY[m[0]];mk(m[2],m[1],T[1],T[0],()=>setT(m[3],m[2],m[1])).addTo(helpG)});
+ if(LS.crowd)CR.forEach(c=>mk(c[1],c[2],'#9b4dff','★',()=>setT(c[0]+' (людное место)',c[1],c[2])).addTo(helpG))}
+draw=()=>refresh();
+[['risk','Зоны риска'],['help','Полиция / помощь'],['crowd','Людные места']].forEach(a=>{const b=document.createElement('button');b.className='chip on';b.textContent=a[1];b.onclick=()=>{LS[a[0]]=!LS[a[0]];b.classList.toggle('on',!!LS[a[0]]);refresh()};$('#lay2').append(b)});
+refresh();
+const _go=go;go=function(i){_go(i);if(i==2)setTimeout(()=>map.invalidateSize(),60)};
+
+/* ============ ОТСЛЕЖИВАНИЕ + ГЕОЗОНЫ ============ */
+let wid=null,first=1;const cool={};
+function setTrk(on){$('#trk').textContent=on?'Отслеживание включено · выкл.':'Включить отслеживание';$('#trk').classList.toggle('on',on);$('.pill').textContent=on?'слежение включено':'слежение выключено'}
+setTrk(0);$('.hero p').textContent='Включите отслеживание на вкладке «Карта»: покажу безопасные места рядом и предупрежу об опасных зонах.';
+function onPos(p){U[0]=p.coords.longitude;U[1]=p.coords.latitude;me.setLatLng([U[1],U[0]]);if(first){map.setView([U[1],U[0]],15);first=0}
+ HS.forEach((h,i)=>{if(h.l[tmNow()]>=2&&km(U,h.g)*1000<h.r&&(!cool[i]||Date.now()-cool[i]>18e5)){cool[i]=Date.now();alertZone(h)}})}
+$('#trk').onclick=()=>{if(wid!=null){navigator.geolocation.clearWatch(wid);wid=null;setTrk(0);return}
+ if(!navigator.geolocation){flash('Геолокация недоступна');return}
+ wid=navigator.geolocation.watchPosition(onPos,()=>{flash('Нет доступа к геопозиции');wid=null;setTrk(0)},{enableHighAccuracy:true,maximumAge:5000});setTrk(1)};
+const wn=document.createElement('div');wn.id='warn';document.querySelector('.scr').append(wn);
+function alertZone(h){const ok=notify('geofence',h.n);wn.innerHTML='<b>Вы входите в зону повышенного риска</b><br>'+h.n+'<br>'+(ok?'Близкие уведомлены.':'<a href="'+smsHref('Я вошла в зону повышенного риска. Моя геопозиция: '+gm())+'">SMS близким</a>')+'<button onclick="wn.style.display=\'none\';go(2);$(\'#dest\').focus()">Безопасный маршрут</button><button onclick="wn.style.display=\'none\'">Закрыть</button>';wn.style.display='block';if(navigator.vibrate)navigator.vibrate([200,100,200])}
+$('#sim').onclick=()=>{const h=HS[0];go(2);map.setView([h.g[1],h.g[0]],15);onPos({coords:{longitude:h.g[0],latitude:h.g[1]}});cool[0]=0;alertZone(h)};
+
+/* ============ МАРШРУТЫ ============ */
+const FOOT='https://routing.openstreetmap.de/routed-foot/route/v1/foot/';
+async function osrm(p){try{const r=await fetch(FOOT+p.map(x=>x.join(',')).join(';')+'?alternatives=true&overview=full&geometries=geojson&steps=true');return (await r.json()).routes||[]}catch(e){return[]}}
+function evalR(rt){const c=rt.geometry.coordinates,st=Math.max(1,Math.floor(c.length/70)),t=tmNow(),hit=new Set();let near=0,n=0,pen=0;
+ for(let i=0;i<c.length;i+=st){n++;HS.forEach((h,k)=>{const v=h.l[t];if(v&&km(c[i],h.g)*1000<h.r){hit.add(k);pen+=v}});near+=Math.min(800,Math.min(...SAFE.map(s=>km(c[i],[s[2],s[1]])*1000)))}
+ return{rt,zones:hit.size,avg:near/n,s:pen*40+near/n/8+rt.distance/60}}
+function here(){return new Promise(r=>{if(wid!=null||!navigator.geolocation)return r();navigator.geolocation.getCurrentPosition(p=>{U[0]=p.coords.longitude;U[1]=p.coords.latitude;me.setLatLng([U[1],U[0]]);r()},()=>r(),{timeout:5000})})}
+const MD={left:'налево',right:'направо','slight left':'левее','slight right':'правее','sharp left':'резко налево','sharp right':'резко направо',straight:'прямо',uturn:'развернувшись'};
+function stepTxt(s){const t=s.maneuver.type,m=MD[s.maneuver.modifier]||'',nm=s.name||'безымянный проезд';if(t=='depart')return 'Начните путь по «'+nm+'», '+me2(s.distance)+' м';if(t=='arrive')return 'Вы пришли';return (m&&m!='прямо'?'Поверните '+m:'Идите прямо')+' на «'+nm+'», '+me2(s.distance)+' м'}
+async function routeTo(la,ln,name,safeOnly){const sh=$('#sheet');sh.textContent='Строю маршрут…';go(2);await here();const s=[U[0],U[1]],d=[ln,la];
+ let jobs=[osrm([s,d])];
+ if(!safeOnly){const mid=[(s[0]+d[0])/2,(s[1]+d[1])/2];SAFE.map(x=>({x,k:km(mid,[x[2],x[1]])})).filter(o=>o.k<1.5&&km(d,[o.x[2],o.x[1]])>.1).sort((a,b)=>a.k-b.k).slice(0,2).forEach(o=>jobs.push(osrm([s,[o.x[2],o.x[1]],d])))}
+ const all=(await Promise.all(jobs)).flat().map(evalR);
+ if(!all.length){sh.textContent='Не удалось построить маршрут. Проверьте интернет или адрес.';return}
+ const best=all.reduce((a,b)=>a.s<b.s?a:b),short=all.reduce((a,b)=>a.rt.distance<b.rt.distance?a:b);
+ routeG.clearLayers();all.forEach(r=>{if(r!==best)LF.polyline(r.rt.geometry.coordinates.map(c=>[c[1],c[0]]),{color:'#bba6d8',weight:3,dashArray:'6 8',opacity:.6}).addTo(routeG)});
+ const bl=LF.polyline(best.rt.geometry.coordinates.map(c=>[c[1],c[0]]),{color:'#ff6fb1',weight:6}).addTo(routeG);LF.marker([la,ln]).addTo(routeG);map.fitBounds(bl.getBounds(),{padding:[24,24]});
+ const stp=best.rt.legs.flatMap(l=>l.steps).map(stepTxt).filter((x,i,a)=>x).slice(0,10);
+ sh.innerHTML='<b>'+(safeOnly?'К безопасному месту: ':'Безопасный маршрут: ')+name+'</b><br>'+(best.rt.distance/1000).toFixed(1)+' км, около '+Math.round(best.rt.duration/60)+' мин пешком. Зон риска на пути: '+best.zones+'. В среднем до помощи или людного места: '+me2(best.avg)+' м.'+(short!==best?'<br><span style="color:var(--mut)">Самый короткий путь ('+(short.rt.distance/1000).toFixed(1)+' км) проходит через зон риска: '+short.zones+'.</span>':'')+'<ol class="steps">'+stp.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="g2" style="margin-top:8px"><a class="act" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin='+U[1]+','+U[0]+'&destination='+la+','+ln+'&travelmode=walking">Открыть в Google Maps</a></div><span style="color:var(--mut);font-size:12px">Учитываются зоны риска (демо-данные) и удалённость от полиции и людных мест. Данных об освещении пока нет.</span>'}
+$('#rsafe').onclick=async()=>{const q=$('#dest').value.trim();if(!q){flash('Введите, куда идёте');return}$('#sheet').textContent='Ищу адрес…';
+ try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ru&viewbox=76.70,43.45,77.20,43.05&bounded=1&q='+encodeURIComponent(q+', Алматы')),j=await r.json();if(!j[0]){$('#sheet').textContent='Адрес не найден. Уточните название.';return}routeTo(+j[0].lat,+j[0].lon,j[0].display_name.split(',').slice(0,2).join(','))}catch(e){$('#sheet').textContent='Не удалось найти адрес. Проверьте интернет.'}};
+$('#rnear').onclick=async()=>{await here();const o=SAFE.map(x=>({x,k:km(U,[x[2],x[1]])})).sort((a,b)=>a.k-b.k)[0].x;routeTo(o[1],o[2],o[0],1)};
+
+/* ============ ИИ-БОТ ============ */
+const _ask=ask,HIST=[];
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function md(t){let h='',ol=0;esc(t).split('\n').filter(x=>x.trim()).forEach(l=>{l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');const m=l.match(/^\s*\d+[.)]\s*(.*)/);if(m){if(!ol){h+='<ol>';ol=1}h+='<li>'+m[1]+'</li>'}else{if(ol){h+='</ol>';ol=0}h+='<p>'+l.replace(/^[-*]\s*/,'')+'</p>'}});return h+(ol?'</ol>':'')}
+const SYS='Ты — ассистент безопасности FemCare AI для женщин в Алматы. Отвечай по-русски (по-казахски, если пишут на нём), спокойно и очень коротко. Формат: одна строка с самым важным действием прямо сейчас, затем 3–5 пронумерованных шагов, в конце один уточняющий вопрос. Номера: 112 единая служба, 102 полиция, 103 скорая. Не придумывай другие номера и адреса. Не ставь диагнозов. При угрозе жизни первым делом — звонить 112 или 102. Советуй идти в освещённое людное место, звонить близким, отправлять SOS в приложении. Не обвиняй пользователя.';
+acts=function(){const d=document.createElement('div');d.className='acts';d.innerHTML='<a class="act r" href="tel:102">Позвонить 102</a><a class="act r" href="tel:112">Позвонить 112</a><button class="act r" onclick="go(1)">SOS</button><button class="act" onclick="go(2);$(\'#rnear\').click()">Безопасное место</button>';log.append(d);busy=0;scr()};
+ask=async function(q){if(!CONFIG.GEMINI_KEY)return _ask(q);if(busy)return;busy=1;
+ const m=document.createElement('div');m.className='msg me';m.textContent=q;log.append(m);
+ if(/убь|нож|бьёт|бьет|угрожа|изнасил|душит/i.test(q)){const c=document.createElement('div');c.className='crit';c.innerHTML='Звоните <a href="tel:112" style="color:#fff">112</a> прямо сейчас';log.append(c)}
+ const a=document.createElement('div');a.className='msg ai';a.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';log.append(a);scr();
+ const nr=SAFE.map(x=>({x,k:km(U,[x[2],x[1]])})).sort((p,r)=>p.k-r.k)[0];
+ HIST.push({role:'user',parts:[{text:q}]});
+ try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+CONFIG.GEMINI_MODEL+':generateContent?key='+CONFIG.GEMINI_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system_instruction:{parts:[{text:SYS+' Контекст: ближайшее безопасное место — '+nr.x[0]+', около '+me2(nr.k*1000)+' м от пользователя.'}]},contents:HIST.slice(-8),generationConfig:{temperature:.4,maxOutputTokens:450}})});
+  const j=await r.json(),t=j.candidates[0].content.parts[0].text;HIST.push({role:'model',parts:[{text:t}]});a.innerHTML=md(t);acts()}
+ catch(e){HIST.pop();m.remove();a.remove();busy=0;_ask(q)}};
+$('#mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){flash('Голосовой ввод не поддерживается');return}const r=new SR();r.lang='ru-RU';r.onresult=e=>ask(e.results[0][0].transcript);r.onerror=()=>flash('Не расслышала, повторите');r.start();flash('Слушаю…')};
+</script>
+
+<script>
+/* ===== Карта преступности (официальный слой КПСиСУ), только Алматы ===== */
+const OFFICIAL='https://gis.kgp.kz/arcgis/apps/experiencebuilder/experience/?id=c048e1f975084dc1957108c00c9fb4d7&page=%D0%BA%D0%B0%D1%80%D1%82%D0%B0-%D0%BF%D1%80%D0%B5%D1%81%D1%82%D1%83%D0%BF%D0%BD%D0%BE%D1%81%D1%82%D0%B8';
+const crimeG=LF.layerGroup(),rend=LF.canvas();let crimeOn=0,crimeLoaded=0;
+const offBtn='<div class="g2" style="margin-top:8px"><a class="act" target="_blank" rel="noopener" href="'+OFFICIAL+'">Официальная карта преступности</a></div>';
+async function loadCrime(){
+ const u=(CONFIG.CRIME_LAYER_URL||'').replace(/\/+$/,''),sh=$('#sheet');
+ if(!u){sh.innerHTML='<b>Слой преступности пока не подключён.</b><br>Данные официальной карты нужно взять по адресу слоя. Найдите его (F12 → Network → фильтр «query» на странице официальной карты) и вставьте в <code>CONFIG.CRIME_LAYER_URL</code>.'+offBtn;return}
+ sh.textContent='Загружаю данные по Алматы…';const feats=[];
+ try{for(let off=0;off<10000;off+=1000){
+  const q=new URLSearchParams({where:CONFIG.CRIME_WHERE||'1=1',outFields:'*',f:'geojson',outSR:'4326',geometry:'76.70,43.05,77.20,43.45',geometryType:'esriGeometryEnvelope',inSR:'4326',spatialRel:'esriSpatialRelIntersects',resultOffset:off,resultRecordCount:1000});
+  const j=await (await fetch(u+'/query?'+q)).json();const f=j.features||[];feats.push(...f);if(f.length<1000)break}}
+ catch(e){sh.innerHTML='Не удалось загрузить слой (адрес неверный или сервер не разрешает запросы из браузера).'+offBtn;return}
+ const pts=feats.filter(f=>f.geometry&&f.geometry.type=='Point').map(f=>f.geometry.coordinates);
+ if(!pts.length){sh.innerHTML='В слое нет точек по Алматы. Проверьте адрес слоя.'+offBtn;return}
+ crimeG.clearLayers();pts.forEach(c=>LF.circleMarker([c[1],c[0]],{renderer:rend,radius:4,stroke:false,fillColor:'#ff6fb1',fillOpacity:.5}).addTo(crimeG));
+ const cell={};pts.forEach(c=>{const k=Math.round(c[1]/.003)+','+Math.round(c[0]/.004);(cell[k]=cell[k]||{n:0,x:0,y:0}).n++;cell[k].x+=c[0];cell[k].y+=c[1]});
+ const arr=Object.values(cell).sort((a,b)=>a.n-b.n),p=f=>arr[Math.floor(arr.length*f)].n;const t2=p(.85),t3=p(.95);
+ HS.length=0;arr.filter(c=>c.n>=t2).forEach(c=>{const v=c.n>=t3?3:2;HS.push({n:'Высокая концентрация преступлений · '+c.n+' случаев (данные КПСиСУ)',g:[c.x/c.n,c.y/c.n],r:250,l:[v,v,v]})});
+ crimeLoaded=1;refresh();
+ sh.innerHTML='<b>Загружено записей: '+pts.length+'</b><br>Зон повышенной концентрации: '+HS.length+'. Они теперь используются для предупреждений и безопасных маршрутов.<br><span style="color:var(--mut);font-size:12px">Источник: Комитет по правовой статистике и спецучётам. Время суток не учитывается.</span>'+offBtn}
+const cb=document.createElement('button');cb.className='chip';cb.textContent='Карта преступности';
+cb.onclick=()=>{crimeOn=!crimeOn;cb.classList.toggle('on',!!crimeOn);if(crimeOn){crimeG.addTo(map);if(!crimeLoaded)loadCrime();else $('#sheet').innerHTML=offBtn}else map.removeLayer(crimeG)};
+$('#lay2').append(cb);
+</script>
+
+<script>
+/* ===== Кнопки отслеживания: старт, стоп, статус с координатами, официальная карта в окне ===== */
+const trkRow=$('#trk').parentElement;
+const stp=document.createElement('button');stp.className='act';stp.id='stoptrk';stp.textContent='Остановить отслеживание';trkRow.append(stp);
+const ls=document.createElement('p');ls.id='loc-status';ls.setAttribute('aria-live','polite');ls.style.cssText='font-size:13px;color:var(--mut);margin-top:8px;line-height:1.5';ls.textContent='Нажмите «Включить отслеживание», чтобы определить ваше местоположение.';trkRow.after(ls);
+const _onPos=onPos;
+onPos=function(p){_onPos(p);const la=p.coords.latitude,ln=p.coords.longitude;ls.innerHTML='Ваше местоположение: '+la.toFixed(5)+', '+ln.toFixed(5)+' (<a href="https://www.openstreetmap.org/?mlat='+la+'&mlon='+ln+'#map=16/'+la+'/'+ln+'" target="_blank" rel="noopener" style="color:var(--acc)">показать на карте</a>)'};
+function stopTrk(msg){if(wid!=null){navigator.geolocation.clearWatch(wid);wid=null}setTrk(0);ls.textContent=msg}
+$('#trk').onclick=()=>{if(wid!=null){stopTrk('Отслеживание остановлено.');return}
+ if(!navigator.geolocation){ls.textContent='Этот браузер не поддерживает геолокацию.';return}
+ ls.textContent='Запрашиваем доступ к местоположению…';
+ wid=navigator.geolocation.watchPosition(onPos,e=>stopTrk(e.code==1?'Доступ к геолокации запрещён. Разрешите её в настройках браузера.':e.code==2?'Местоположение определить не удалось.':'Время определения местоположения истекло.'),{enableHighAccuracy:true,timeout:15000,maximumAge:10000});setTrk(1)};
+stp.onclick=()=>stopTrk(wid!=null?'Отслеживание остановлено.':'Отслеживание уже не выполняется.');
+const fbox=document.createElement('div');fbox.className='card';fbox.style.marginTop='10px';
+const fb=document.createElement('button');fb.className='act';fb.style.cssText='width:100%';fb.textContent='Официальный портал КПСиСУ (в окне / вкладке)';
+const fw=document.createElement('div');fw.style.display='none';fw.style.marginTop='8px';
+fw.innerHTML='<iframe title="Карта преступности" src="'+OFFICIAL+'" loading="lazy" allow="geolocation" style="width:100%;height:380px;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe><p style="font-size:12px;color:var(--mut);margin:6px 0">Если встраивание заблокировано сайтом, откройте портал напрямую:</p><a class="act" target="_blank" rel="noopener" href="'+OFFICIAL+'" style="display:block;text-align:center">Открыть gis.kgp.kz в новой вкладке</a>';
+fb.onclick=()=>{const on=fw.style.display=='none';fw.style.display=on?'block':'none';fb.textContent=on?'Скрыть официальный портал':'Официальный портал КПСиСУ (в окне / вкладке)'};
+fbox.append(fb,fw);$('#lay2').after(fbox);
+</script>
+<style>
+@media (max-width: 860px) {
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    display: block;
+    padding: 0;
+  }
+
+  .phone {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .scr {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  .top {
+    padding-top: calc(6px + env(safe-area-inset-top, 0px));
+  }
+
+  .view {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tabs {
+    flex: none;
+    margin-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .tab,
+  .chip,
+  .act,
+  .btn112,
+  .ico,
+  .mic {
+    min-height: 44px;
+  }
+
+  #lmap {
+    height: min(42dvh, 360px);
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 380px) {
+  .top {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .top h2 {
+    font-size: 20px;
+  }
+
+  .view {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .tab {
+    font-size: 10px;
+  }
+
+  #lmap {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 860px) and (orientation: landscape) {
+  #lmap {
+    height: 55dvh;
+    min-height: 180px;
+  }
+
+  .sosb {
+    width: 140px;
+    height: 140px;
+  }
+}
+</style>
+
+</body>
+</html>
